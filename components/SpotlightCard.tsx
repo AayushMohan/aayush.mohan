@@ -6,12 +6,15 @@ interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
+  /** Frosted translucent surface instead of the solid card fill. */
+  glass?: boolean;
 }
 
 const SpotlightCard = ({
   children,
   className = "",
   spotlightColor = "hsl(var(--accent) / 0.08)",
+  glass = false,
 }: SpotlightCardProps) => {
   const divRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -29,7 +32,9 @@ const SpotlightCard = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
-      className={`relative overflow-hidden rounded-2xl border border-border bg-card ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-border ${
+        glass ? "bg-card/50 backdrop-blur-xl" : "bg-card"
+      } ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-500"

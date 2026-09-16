@@ -11,7 +11,7 @@ export const aboutCopy = {
 } as const;
 
 export const aboutImage = {
-  alt: "Aayush Mohan",
+  alt: "Aayush Mohan, full-stack developer and AI engineer",
   src: "/images/AayushMohan.jpg",
   sizes: "(min-width: 768px) 24rem, 80vw",
 } as const;

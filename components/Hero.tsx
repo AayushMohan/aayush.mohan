@@ -2,13 +2,13 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import MagneticButton from "./MagneticButton";
-import { useBlinkingCursor, useTypingText } from "./hero/heroHooks";
 import {
   getBaseRingBorderColor,
   getOrbitDotStyle,
   getRingMask,
   getRingSizePx,
 } from "./hero/heroRings";
+
 import {
   getHeroRingBorderColor,
   heroCopy,
@@ -19,8 +19,10 @@ import {
 } from "./data/heroData";
 
 const Hero = () => {
-  const displayText = useTypingText(heroName, heroTyping.speedMs);
-  const showCursor = useBlinkingCursor(heroTyping.cursorBlinkMs);
+  const typeStyle = {
+    "--type-steps": heroName.length,
+    "--type-duration": `${heroName.length * heroTyping.speedMs}ms`,
+  } as React.CSSProperties;
 
   return (
     <section
@@ -136,12 +138,16 @@ const Hero = () => {
         style={{ color: "hsl(var(--text-primary))" }}
       >
         Hey, I&apos;m{" "}
-        <span className="text-gradient-gold">
-          {displayText}
+        <span className="relative inline-block align-bottom" style={typeStyle}>
+          <span className="text-gradient-gold animate-type-reveal inline-block">
+            {heroName}
+          </span>
           <span
-            className="inline-block w-[3px] h-[0.8em] bg-primary ml-1 align-middle"
-            style={{ opacity: showCursor ? 1 : 0 }}
-          />
+            aria-hidden="true"
+            className="animate-caret-travel absolute top-1/2 -translate-y-1/2 ml-1 inline-block w-[3px] h-[0.8em] bg-primary"
+          >
+            <span className="animate-caret-blink block h-full w-full bg-primary" />
+          </span>
         </span>
       </motion.h1>
 

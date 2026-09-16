@@ -640,4 +640,75 @@ html.custom-cursor [tabindex] {
       opacity: 0.4;
     }
   }
+
+  /* Small accent dot that breathes — used on section labels and list markers.
+     CSS rather than JS so a long page does not run dozens of rAF loops. */
+  --animate-accent-pulse: accent-pulse 2s ease-in-out infinite;
+
+  @keyframes accent-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 1;
+    }
+  }
+
+  /* Slow ambient accent wash behind section headings. */
+  --animate-ambient-drift: ambient-drift 5s ease-in-out infinite;
+
+  @keyframes ambient-drift {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.1;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 0.22;
+    }
+  }
+
+  /* Typewriter reveal. The text is always present in the DOM (so it is in the
+     server-rendered HTML and reserves its final width — no layout shift); only
+     its clip and the caret position animate. --type-steps / --type-duration are
+     set per instance. */
+  --animate-type-reveal: type-reveal var(--type-duration, 1s)
+    steps(var(--type-steps, 10), end) both;
+
+  @keyframes type-reveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  --animate-caret-travel: caret-travel var(--type-duration, 1s)
+    steps(var(--type-steps, 10), end) both;
+
+  @keyframes caret-travel {
+    from {
+      left: 0%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+
+  --animate-caret-blink: caret-blink 1.06s step-end infinite;
+
+  @keyframes caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
 }

@@ -1,8 +1,9 @@
 "use client";
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import SpotlightCard from "./SpotlightCard";
 import { projects } from "./data/projectsData";
 
@@ -93,10 +94,10 @@ const Projects = () => {
                     >
                       <Image
                         src={project.image}
-                        alt={project.title}
+                        alt={project.imageAlt ?? project.title}
                         fill
                         sizes="(min-width: 768px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="object-contain transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
                   </SpotlightCard>
@@ -130,31 +131,67 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
+                    {project.caseStudy && (
+                      <Link
+                        href={project.caseStudy}
+                        className="group/cs inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-display font-semibold text-sm hover:opacity-90 transition-opacity glow-gold"
+                      >
+                        Read the case study
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform duration-300 group-hover/cs:translate-x-0.5"
+                        />
+                      </Link>
+                    )}
                     <a
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-display font-semibold text-sm hover:opacity-90 transition-opacity glow-gold"
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-display text-sm transition-all duration-300 ${
+                        project.caseStudy
+                          ? "border border-border text-muted-foreground hover:border-primary/50 hover:text-primary font-medium"
+                          : "bg-primary text-primary-foreground font-semibold hover:opacity-90 glow-gold"
+                      }`}
                     >
                       <ExternalLink size={16} />
                       Live Demo
                     </a>
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-muted-foreground hover:border-primary/50 hover:text-primary font-display font-medium text-sm transition-all duration-300"
-                    >
-                      <Github size={16} />
-                      Codebase
-                    </a>
+                    {project.code && (
+                      <a
+                        href={project.code}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-muted-foreground hover:border-primary/50 hover:text-primary font-display font-medium text-sm transition-all duration-300"
+                      >
+                        <Github size={16} />
+                        Codebase
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
+        >
+          <Link
+            href="/projects"
+            className="group/all inline-flex items-center gap-2 font-display text-sm font-medium tracking-wide text-primary transition-colors hover:text-primary/80"
+          >
+            View all projects
+            <ArrowRight
+              size={16}
+              className="transition-transform duration-300 group-hover/all:translate-x-0.5"
+            />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

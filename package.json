@@ -16,7 +16,6 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.9.2",
     "lucide-react": "^0.486.0",
-    "motion": "^12.23.25",
     "next": "15.5.12",
     "prismjs": "^1.30.0",
     "react": "^19.0.0",

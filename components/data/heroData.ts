@@ -21,7 +21,7 @@ export const heroCopy = {
 
 export const heroProfileImage: HeroProfileImage = {
  src: "/images/AayushMohan.jpg",
- alt: "Aayush Mohan",
+ alt: "Portrait of Aayush Mohan, full-stack developer and AI engineer",
  width: 144,
  height: 144,
 };

@@ -37,19 +37,11 @@ function estimateReadTimeFromHtml(html: string | undefined): string {
   return `${minutes} min read`;
 }
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ category?: string | string[] }>;
-}) {
+// No `searchParams` here on purpose: reading it would opt this route out of
+// static rendering. The category filter is a client concern — BlogClient reads
+// it from the URL on mount.
+export default async function BlogPage() {
   const articles = await getMediumArticles("aayushmohan");
-
-  const resolvedSearchParams = await searchParams;
-
-  const initialCategory =
-    typeof resolvedSearchParams?.category === "string"
-      ? resolvedSearchParams.category
-      : null;
 
   const listItems = articles.map((a) => ({
     id: a.id,
@@ -108,7 +100,7 @@ export default async function BlogPage({
             </p>
           </div>
 
-          <BlogClient articles={listItems} initialCategory={initialCategory} />
+          <BlogClient articles={listItems} />
         </div>
       </main>
 

@@ -33,10 +33,11 @@ function formatDate(dateStr: string): string {
 
 export default function BlogClient({
   articles,
-  initialCategory,
+  initialCategory = null,
 }: {
   articles: BlogListItem[];
-  initialCategory: string | null;
+  /** Optional. The active category is read from the URL on mount either way. */
+  initialCategory?: string | null;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();

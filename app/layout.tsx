@@ -70,6 +70,19 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
   },
+  // Optional. When unset, no verification meta tag is emitted at all.
+  // Read server-side while building `metadata`, so these deliberately have no
+  // NEXT_PUBLIC_ prefix — that would inline them into the client bundle for
+  // no reason.
+  //   GOOGLE_SITE_VERIFICATION: Search Console > Add property > URL prefix >
+  //     "HTML tag" > copy the `content="..."` value (not the whole tag).
+  //   BING_SITE_VERIFICATION:   Bing Webmaster Tools > Add site > "Meta tag".
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({
@@ -79,25 +92,45 @@ export default function RootLayout({
 }>) {
   const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
+  const personId = `${siteConfig.url}/#person`;
+
   const jsonLdPerson = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": personId,
     name: siteConfig.name,
+    // The page headline reads "Aayush"; these tell search engines that the
+    // short form and the full name are one entity, so the name does not need
+    // to be spelled out in the visible heading.
+    givenName: "Aayush",
+    familyName: "Mohan",
+    alternateName: "Aayush",
+    description: siteConfig.description,
     url: siteConfig.url,
     image: new URL(siteConfig.ogImagePath, siteConfig.url).toString(),
     jobTitle: "Full-Stack Developer & AI Engineer",
+    // Must be the exact canonical profile URLs — these are what search engines
+    // use to reconcile this page with the real person.
     sameAs: [
-      "https://github.com/aayushmohan",
-      "https://www.linkedin.com/in/aayushmohan",
-      "https://twitter.com/aayushmohan",
+      "https://github.com/AayushMohan",
+      "https://www.linkedin.com/in/aayushmohan/",
+      "https://x.com/AayushMohan",
+      "https://www.instagram.com/aayush.mohan/",
+      "https://medium.com/@aayushmohan",
     ],
   };
 
   const jsonLdWebsite = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
     url: siteConfig.url,
+    inLanguage: "en",
+    // Bind the site to the person entity above rather than leaving two
+    // unconnected nodes.
+    publisher: { "@id": personId },
+    about: { "@id": personId },
   };
 
   return (

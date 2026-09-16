@@ -5,7 +5,7 @@ export const siteConfig = {
   "Full-Stack Developer & AI Engineer building modern web applications and AI-powered products. Experienced with React, Next.js, TypeScript, Node.js, Python, and applied machine learning.",
  url: "https://aayushmohan.dev",
  locale: "en_US",
- twitterHandle: "@aayushmohan",
+ twitterHandle: "@AayushMohan",
  // Fallback social preview image. If you add a dedicated OG image later,
  // update this path.
  ogImagePath: "/opengraph-image",

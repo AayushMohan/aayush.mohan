@@ -26,6 +26,17 @@ import {
 
 export const revalidate = 3600;
 
+// Prerender every post at build time so crawlers get static HTML instead of an
+// on-demand render. Falls back to on-demand if the feed is unreachable at build.
+export async function generateStaticParams() {
+  try {
+    const articles = await getMediumArticles("aayushmohan");
+    return articles.map((a) => ({ slug: a.slug }));
+  } catch {
+    return [];
+  }
+}
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -436,6 +447,32 @@ export default async function BlogPostPage(props: PageProps) {
     isBasedOn: article.link,
   };
 
+  // Lets search results show a breadcrumb trail instead of a bare URL.
+  const jsonLdBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: new URL("/blog", siteConfig.url).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-background relative">
       <FloatingParticles />
@@ -473,6 +510,13 @@ export default async function BlogPostPage(props: PageProps) {
             id="ld-blog-post"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
+          <Script
+            id="ld-blog-breadcrumb"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLdBreadcrumb),
+            }}
           />
 
           {/* Categories */}
